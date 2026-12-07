@@ -1,0 +1,6 @@
+{
+  "name": "Assist2Sell Opportunity Hub",
+  "description": "Discover Opportunities. Connect with Suppliers. Build Profitable Businesses across Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
