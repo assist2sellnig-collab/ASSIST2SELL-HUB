@@ -387,37 +387,101 @@ export default function App() {
     };
   }, []);
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch('/api/data');
-      const data = await res.json();
-      setOpportunities(data.opportunities || []);
-      setSuppliers(data.suppliers || []);
-      setDistributions(data.distributions || []);
-      setLeads(data.leads || []);
-      setSavedIds(data.saved || []);
-      localStorage.setItem('assist2sell_cached_data', JSON.stringify(data));
-    } catch (err) {
-      const cached = localStorage.getItem('assist2sell_cached_data');
-      if (cached) {
-        try {
-          const parsed = JSON.parse(cached);
-          setOpportunities(parsed.opportunities || []);
-          setSuppliers(parsed.suppliers || []);
-          setDistributions(parsed.distributions || []);
-          setLeads(parsed.leads || []);
-          setSavedIds(parsed.saved || []);
-          showToast('Offline mode active (loaded cached reports & data)', 'success');
-        } catch (e) {
-          showToast('Failed to load platform data', 'error');
-        }
-      } else {
-        showToast('Failed to load platform data', 'error');
+  const fetchData = () => {
+    setLoading(false);
+    setOpportunities([
+      {
+        id: 'opp-1',
+        title: 'Solar Inverter & Battery Maintenance & Retail Agency',
+        category: 'Tech & Gadgets',
+        location: 'Osogbo & Ilesa',
+        state: 'Osun',
+        startupCost: 250000,
+        operatingExpenses: 25000,
+        sellingPrices: '₦320,000 / unit',
+        monthlyProfitEst: 180000,
+        marginPercent: 28,
+        difficulty: 'Medium',
+        description: 'High demand for reliable power backup solutions due to grid instability. Partner with wholesale importers in Lagos for direct factory-rate lithium batteries and pure sine wave inverters.',
+        problemSolved: 'Lack of reliable power backup and trained local technicians offering warranty-backed installation.',
+        targetCustomers: 'SMEs, supermarkets, residential homeowners, and professional offices.',
+        demandEvidence: 'High frequency of power grid failures across Osogbo and Ilesa.',
+        competitors: 'Informal generator mechanics and unverified retail shops.',
+        marketGaps: 'Professional after-sales maintenance and warranty support.',
+        productsOrServices: 'Lithium batteries, pure sine wave inverters, solar panels.',
+        suppliers: [{ name: 'Osun Global Tech', phone: '08164713876', whatsapp: '08164713876' }],
+        businessModel: 'Retail sales & installation agency',
+        marketingStrategy: 'WhatsApp status broadcast, flyers, and direct B2B outreach.',
+        customerAcquisition: 'Free energy audit for local supermarkets and offices.',
+        operationalReqs: 'Basic toolkit, multimeter, and reliable transport.',
+        risks: 'Currency fluctuation on imported solar panels.',
+        validationSteps: 'Survey 20 local business owners on backup preferences.',
+        implementationPlan: ['Secure supplier partnership', 'Conduct local energy audit', 'Launch WhatsApp marketing campaign'],
+        verified: true,
+        createdAt: new Date().toISOString()
+      },
+      {
+        id: 'opp-2',
+        title: 'Organic Palm Oil Bulk Distribution & Retailing',
+        category: 'Agric & Food Processing',
+        location: 'Ilesa & Ile-Ife',
+        state: 'Osun',
+        startupCost: 120000,
+        operatingExpenses: 15000,
+        sellingPrices: '₦155,000 / 25L keg',
+        monthlyProfitEst: 95000,
+        marginPercent: 29,
+        difficulty: 'Easy',
+        description: 'Source pure, unadulterated palm oil directly from artisanal processors in rural Osun / Ondo border communities and supply branded 5L & 25L kegs to urban retailers and households.',
+        problemSolved: 'Widespread adulteration of palm oil in open markets.',
+        targetCustomers: 'Households, local food vendors, catering services, and open market traders.',
+        demandEvidence: 'High daily consumption across all Nigerian households.',
+        competitors: 'Open market traders selling mixed oils.',
+        marketGaps: 'Certified pure, hygienic, packaged edible oil.',
+        productsOrServices: 'Unadulterated palm oil in branded 5L & 25L kegs.',
+        suppliers: [{ name: 'Assist2sell Agro Hub', phone: '08061651713', whatsapp: '08061651713' }],
+        businessModel: 'Wholesale & retail distribution',
+        marketingStrategy: 'Tasting samples, WhatsApp broadcasts, market store placement.',
+        customerAcquisition: 'Partner with local catering associations.',
+        operationalReqs: 'Storage kegs, delivery motorcycle or tricycle.',
+        risks: 'Seasonal price fluctuations.',
+        validationSteps: 'Test purity with 10 local food vendors.',
+        implementationPlan: ['Partner with rural processors', 'Procure branded kegs', 'Distribute sample bottles'],
+        verified: true,
+        createdAt: new Date().toISOString()
       }
-    } finally {
-      setLoading(false);
-    }
+    ]);
+    setSuppliers([
+      {
+        id: 'sup-1',
+        name: 'Assist2sell Verified Agro-Allied Hub',
+        category: 'Agric & Food Processing',
+        location: 'Ilesa, Osun State',
+        phone: '08061651713',
+        whatsapp: '08061651713',
+        email: 'assist2sellnig@gmail.com',
+        rating: 4.9,
+        verified: true,
+        moq: '50 Kegs / 10 Bags',
+        products: ['Palm Oil', 'Ofada Rice', 'Yam Flour (Elubo)', 'Cassava Gari'],
+        description: 'Direct cooperative aggregator connecting rural farmers with urban distributors across Osun State.'
+      }
+    ]);
+    setDistributions([
+      {
+        id: 'dist-1',
+        title: 'State Distributor for Assist2sell Solar Power Kits',
+        brand: 'Assist2sell Energy',
+        category: 'Tech & Gadgets',
+        location: 'Osun State (All Towns)',
+        commission: '15% per sale + bonus',
+        requirements: 'Valid ID, storage space, N50,000 initial stock commitment',
+        status: 'Active',
+        applicantsCount: 14
+      }
+    ]);
+    setLeads([]);
+    setSavedIds(['opp-1', 'opp-2']);
   };
 
   const showToast = (message: string, type: 'success' | 'error') => {
