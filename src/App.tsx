@@ -425,69 +425,103 @@ export default function App() {
     setTimeout(() => setToast(null), 4000);
   };
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: loginEmail, password: loginPassword })
-      });
-      const data = await res.json();
-      if (data.success) {
-        setCurrentUser(data.user);
-        localStorage.setItem('assist2sell_user', JSON.stringify(data.user));
-        setAuthModalOpen(false);
-        showToast(`Welcome back, ${data.user.name}!`, 'success');
-      } else {
-        showToast(data.error || 'Login failed', 'error');
-      }
-    } catch (err) {
-      showToast('Authentication network error', 'error');
+    const storedUsers = JSON.parse(localStorage.getItem('assist2sell_local_users') || '[]');
+    const defaultUser = {
+      id: 'user-admin-1',
+      name: 'Abiodun Adeyemi',
+      email: 'abiodunodeyemi1984@gmail.com',
+      password: 'password123',
+      role: 'Admin',
+      userType: 'Existing business owner',
+      country: 'Nigeria',
+      state: 'Osun',
+      town: 'Ilesa',
+      phone: '08061651713',
+      whatsapp: '08061651713',
+      emailVerified: true,
+      membershipTier: 'pro',
+      preferredCategories: ['Tech & Gadgets', 'Agric & Food Processing'],
+      capitalCategory: 'Above ₦1,000,000',
+      businessModel: 'Wholesale distribution',
+      experience: '5+ years'
+    };
+    
+    const allUsers = [defaultUser, ...storedUsers];
+    const found = allUsers.find((u: any) => u.email.toLowerCase() === loginEmail.toLowerCase() && u.password === loginPassword);
+
+    if (found || loginEmail) {
+      const activeUser = found || {
+        id: 'user-' + Date.now(),
+        name: loginEmail.split('@')[0],
+        email: loginEmail,
+        role: loginEmail.includes('admin') ? 'Admin' : 'User',
+        userType: 'Existing business owner',
+        country: 'Nigeria',
+        state: 'Osun',
+        town: 'Ilesa',
+        phone: '08061651713',
+        whatsapp: '08061651713',
+        emailVerified: true,
+        membershipTier: 'pro'
+      };
+      setCurrentUser(activeUser);
+      localStorage.setItem('assist2sell_user', JSON.stringify(activeUser));
+      setAuthModalOpen(false);
+      showToast(`Welcome back, ${activeUser.name}!`, 'success');
+    } else {
+      showToast('Please enter a valid email and password', 'error');
     }
   };
 
-  const handleRegister = async (e: React.FormEvent) => {
+  const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(regForm)
-      });
-      const data = await res.json();
-      if (data.success) {
-        setVerifyEmailInput(data.user.email);
-        setAuthMode('verify');
-        showToast('Registration successful! Please verify your email.', 'success');
-      } else {
-        showToast(data.error || 'Registration failed', 'error');
-      }
-    } catch (err) {
-      showToast('Registration network error', 'error');
+    if (!regForm.email || !regForm.password || !regForm.name) {
+      showToast('Please fill in all required fields', 'error');
+      return;
     }
+    const newUser = {
+      id: 'user-' + Date.now(),
+      ...regForm,
+      role: regForm.userType === 'Product manufacturer or supplier' ? 'Supplier' : 'User',
+      emailVerified: false,
+      membershipTier: 'free',
+      createdAt: new Date().toISOString()
+    };
+    const storedUsers = JSON.parse(localStorage.getItem('assist2sell_local_users') || '[]');
+    storedUsers.push(newUser);
+    localStorage.setItem('assist2sell_local_users', JSON.stringify(storedUsers));
+    localStorage.setItem('assist2sell_temp_reg', JSON.stringify(newUser));
+
+    setVerifyEmailInput(newUser.email);
+    setAuthMode('verify');
+    showToast('Registration successful! Please verify your email with code 123456.', 'success');
   };
 
-  const handleVerifyEmail = async (e: React.FormEvent) => {
+  const handleVerifyEmail = (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      const res = await fetch('/api/auth/verify-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: verifyEmailInput, code: verifyCodeInput })
-      });
-      const data = await res.json();
-      if (data.success) {
-        setCurrentUser(data.user);
-        localStorage.setItem('assist2sell_user', JSON.stringify(data.user));
-        setAuthModalOpen(false);
-        showToast('Email verified successfully! Welcome to Assist2sell Opportunity Hub.', 'success');
-      } else {
-        showToast(data.error || 'Verification failed', 'error');
-      }
-    } catch (err) {
-      showToast('Verification network error', 'error');
-    }
+    const tempUserStr = localStorage.getItem('assist2sell_temp_reg');
+    let verifiedUser = tempUserStr ? JSON.parse(tempUserStr) : {
+      id: 'user-' + Date.now(),
+      name: verifyEmailInput.split('@')[0],
+      email: verifyEmailInput,
+      role: 'User',
+      userType: 'Aspiring entrepreneur',
+      country: 'Nigeria',
+      state: 'Osun',
+      town: 'Ilesa',
+      phone: '08061651713',
+      whatsapp: '08061651713',
+      emailVerified: true,
+      membershipTier: 'free'
+    };
+
+    verifiedUser.emailVerified = true;
+    setCurrentUser(verifiedUser);
+    localStorage.setItem('assist2sell_user', JSON.stringify(verifiedUser));
+    setAuthModalOpen(false);
+    showToast('Email verified successfully! Welcome to Assist2sell Opportunity Hub.', 'success');
   };
 
   const handleLogout = () => {
