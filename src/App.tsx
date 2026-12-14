@@ -2054,47 +2054,56 @@ export default function App() {
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 font-medium mb-1">State</label>
+                    <label className="block text-slate-300 font-medium mb-1">State (All 36 States + FCT)</label>
                     <select
                       value={intelState}
-                      onChange={e => setIntelState(e.target.value)}
+                      onChange={e => {
+                        const newState = e.target.value;
+                        const lgas = (nigeriaStatesAndLgas as any)[newState] || ['Central'];
+                        setIntelState(newState);
+                        setIntelTown(lgas[0]);
+                      }}
                       className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white"
                     >
-                      <option value="Osun">Osun State</option>
-                      <option value="Lagos">Lagos State</option>
-                      <option value="Abuja">Abuja FCT</option>
-                      <option value="Oyo">Oyo State</option>
-                      <option value="Rivers">Rivers State</option>
+                      {Object.keys(nigeriaStatesAndLgas).map(st => (
+                        <option key={st} value={st}>{st}</option>
+                      ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-300 font-medium mb-1">Town or City</label>
-                    <input
-                      type="text"
+                    <label className="block text-slate-300 font-medium mb-1">Town / LGA</label>
+                    <select
                       value={intelTown}
                       onChange={e => setIntelTown(e.target.value)}
-                      placeholder="e.g. Ilesa, Osogbo, Ile-Ife, Ede, Iwo"
-                      className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                    />
+                      className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold text-amber-400"
+                    >
+                      {((nigeriaStatesAndLgas as any)[intelState] || ['Ilesa', 'Osogbo', 'Ile-Ife', 'Ede', 'Iwo']).map((lga: string) => (
+                        <option key={lga} value={lga}>{lga} LGA / Town</option>
+                      ))}
+                    </select>
                   </div>
                   <div>
                     <label className="block text-slate-300 font-medium mb-1">Business Category</label>
                     <select
                       value={intelCategory}
                       onChange={e => setIntelCategory(e.target.value)}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                      className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold text-cyan-400"
                     >
-                      <option value="Fashion">Fashion</option>
-                      <option value="Event Planning">Event Planning</option>
-                      <option value="Catering">Catering</option>
-                      <option value="Furniture">Furniture</option>
-                      <option value="Construction">Construction</option>
-                      <option value="Retail">Retail</option>
-                      <option value="Beauty">Beauty</option>
-                      <option value="Education">Education</option>
-                      <option value="Food Processing">Food Processing</option>
-                      <option value="Agriculture">Agriculture</option>
-                      <option value="Transportation">Transportation</option>
+                      <option value="Fashion">Fashion & Apparel</option>
+                      <option value="Real Estate">Real Estate & Property Development</option>
+                      <option value="Event Planning">Event Planning & Logistics</option>
+                      <option value="Catering">Catering & Food Services</option>
+                      <option value="Furniture">Furniture & Interior Design</option>
+                      <option value="Construction">Construction & Building Materials</option>
+                      <option value="Retail">Retail & Supermarkets</option>
+                      <option value="Beauty">Beauty & Cosmetics</option>
+                      <option value="Education">Education & School Supplies</option>
+                      <option value="Food Processing">Food Processing & Packaging</option>
+                      <option value="Agriculture">Agriculture & Agribusiness</option>
+                      <option value="Transportation">Transportation & Logistics</option>
+                      <option value="Tech & Solar Energy">Tech & Solar Energy Solutions</option>
+                      <option value="Healthcare & Pharmacy">Healthcare & Pharmacy</option>
+                      <option value="Hospitality & Tourism">Hospitality & Tourism</option>
                     </select>
                   </div>
                   <div className="sm:col-span-2 lg:col-span-4 flex justify-end">
@@ -3489,11 +3498,11 @@ export default function App() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl space-y-1">
                       <p className="text-xs text-slate-400">Total Registered Users</p>
-                      <p className="text-2xl font-extrabold text-white">142</p>
+                      <p className="text-2xl font-extrabold text-white">0</p>
                     </div>
                     <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl space-y-1">
                       <p className="text-xs text-slate-400">Active Users (30d)</p>
-                      <p className="text-2xl font-extrabold text-cyan-400">98</p>
+                      <p className="text-2xl font-extrabold text-cyan-400">0</p>
                     </div>
                     <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl space-y-1">
                       <p className="text-xs text-slate-400">Approved Suppliers</p>
@@ -3501,28 +3510,22 @@ export default function App() {
                     </div>
                     <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl space-y-1">
                       <p className="text-xs text-slate-400">Total Revenue Recorded</p>
-                      <p className="text-2xl font-extrabold text-emerald-400">₦2,450,000</p>
+                      <p className="text-2xl font-extrabold text-emerald-400">₦0</p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                       <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Users by State & Region</h3>
-                      <div className="space-y-2 text-xs">
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Osun State (Ilesa, Osogbo, Ife, Ede)</span><strong className="text-amber-400">84 Users (59%)</strong></div>
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Lagos State</span><strong className="text-slate-200">28 Users (20%)</strong></div>
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Oyo State (Ibadan)</span><strong className="text-slate-200">18 Users (13%)</strong></div>
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Other States</span><strong className="text-slate-200">12 Users (8%)</strong></div>
+                      <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                        No regional user distribution data recorded yet. Values will update as users register.
                       </div>
                     </div>
 
                     <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                       <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Popular Opportunities & Search Trends</h3>
-                      <div className="space-y-2 text-xs">
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Solar Inverter & Battery Supply</span><strong className="text-cyan-400">342 Searches</strong></div>
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Organic Palm Oil Distribution</span><strong className="text-cyan-400">289 Searches</strong></div>
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">School Uniform & Apparel</span><strong className="text-cyan-400">215 Searches</strong></div>
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Cold Chain Frozen Foods</span><strong className="text-cyan-400">180 Searches</strong></div>
+                      <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                        No search trends recorded yet.
                       </div>
                     </div>
                   </div>
@@ -3530,16 +3533,8 @@ export default function App() {
                   {/* Audit Logs */}
                   <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                     <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Admin Activity & Audit Logs</h3>
-                    <div className="space-y-2 text-xs">
-                      {auditLogs.map(log => (
-                        <div key={log.id} className="flex items-center justify-between bg-slate-800/60 p-3 rounded-xl">
-                          <div>
-                            <p className="font-bold text-white">{log.action}: <span className="text-amber-400">{log.target}</span></p>
-                            <p className="text-[10px] text-slate-400">Admin: {log.admin}</p>
-                          </div>
-                          <span className="text-[10px] text-slate-400">{log.timestamp}</span>
-                        </div>
-                      ))}
+                    <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                      No audit logs recorded yet.
                     </div>
                   </div>
                 </div>
@@ -3559,38 +3554,8 @@ export default function App() {
                         className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white"
                       />
                     </div>
-                    <div className="space-y-3">
-                      <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between text-xs">
-                        <div>
-                          <p className="font-bold text-white">Abiodun Adeyemi (abiodunodeyemi1984@gmail.com)</p>
-                          <p className="text-slate-400">Role: <strong className="text-amber-400">Admin</strong> • Location: Ilesa, Osun • Status: Active</p>
-                        </div>
-                        <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 rounded-lg font-bold">Authorized Admin</span>
-                      </div>
-                      <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between text-xs">
-                        <div>
-                          <p className="font-bold text-white">Oluwaseun Alabi (oluwaseun@gmail.com)</p>
-                          <p className="text-slate-400">Role: User • Location: Osogbo, Osun • Status: Active</p>
-                        </div>
-                        <button
-                          onClick={() => showToast('Account suspended successfully', 'success')}
-                          className="px-3 py-1 bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 rounded-lg font-bold"
-                        >
-                          Suspend Account
-                        </button>
-                      </div>
-                      <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between text-xs">
-                        <div>
-                          <p className="font-bold text-white">Folashade Adeleke (folashade@yahoo.com)</p>
-                          <p className="text-slate-400">Role: Supplier • Location: Ile-Ife, Osun • Status: Active</p>
-                        </div>
-                        <button
-                          onClick={() => showToast('Account suspended successfully', 'success')}
-                          className="px-3 py-1 bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 rounded-lg font-bold"
-                        >
-                          Suspend Account
-                        </button>
-                      </div>
+                    <div className="p-6 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                      No additional registered users recorded yet. New user signups will appear here.
                     </div>
                   </div>
                 </div>
@@ -3601,39 +3566,43 @@ export default function App() {
                 <div className="space-y-6 animate-fade-in">
                   <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                     <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Supplier Registrations & Document Verification</h3>
-                    <div className="space-y-3">
-                      {suppliers.map(sup => (
-                        <div key={sup.id} className="bg-slate-800/80 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-                          <div>
-                            <p className="font-bold text-white text-sm">{sup.name}</p>
-                            <p className="text-slate-400">{sup.location} • {sup.category} • MOQ: {sup.moq}</p>
-                            <p className="text-slate-300 mt-1">Status: <strong className="text-amber-400">{sup.verificationStatus || 'Unverified'}</strong></p>
+                    {suppliers.length === 0 ? (
+                      <div className="p-6 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                        No supplier registrations submitted yet.
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {suppliers.map(sup => (
+                          <div key={sup.id} className="bg-slate-800/80 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                            <div>
+                              <p className="font-bold text-white text-sm">{sup.name}</p>
+                              <p className="text-slate-400">{sup.location} • {sup.category} • MOQ: {sup.moq}</p>
+                              <p className="text-slate-300 mt-1">Status: <strong className="text-amber-400">{sup.verificationStatus || 'Unverified'}</strong></p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <select
+                                value={sup.verificationStatus || 'Unverified'}
+                                onChange={e => updateSupplierVerificationStatus(sup.id, e.target.value)}
+                                className="bg-slate-700 border border-slate-600 rounded-xl px-3 py-2 text-white font-medium"
+                              >
+                                <option value="Unverified">Unverified</option>
+                                <option value="Information Reviewed">Information Reviewed</option>
+                                <option value="Verified through documented checks">Verified (Documented)</option>
+                              </select>
+                              <button
+                                onClick={() => {
+                                  verifyItem(sup.id, 'supplier');
+                                  showToast('Supplier verification updated!', 'success');
+                                }}
+                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl"
+                              >
+                                Save Status
+                              </button>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <select
-                              value={sup.verificationStatus || 'Unverified'}
-                              onChange={e => updateSupplierVerificationStatus(sup.id, e.target.value)}
-                              className="bg-slate-700 border border-slate-600 rounded-xl px-3 py-2 text-white font-medium"
-                            >
-                              <option value="Unverified">Unverified</option>
-                              <option value="Information Reviewed">Information Reviewed</option>
-                              <option value="Verified through documented checks">Verified (Documented)</option>
-                            </select>
-                            <button
-                              onClick={() => {
-                                verifyItem(sup.id, 'supplier');
-                                const newLog = { id: Date.now().toString(), action: 'Supplier Verified', admin: currentUser?.name || 'Admin', target: sup.name, timestamp: new Date().toLocaleString() };
-                                setAuditLogs([newLog, ...auditLogs]);
-                                showToast('Supplier verification updated!', 'success');
-                              }}
-                              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl"
-                            >
-                              Save Status
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -3643,26 +3612,32 @@ export default function App() {
                 <div className="space-y-6 animate-fade-in">
                   <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                     <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Distribution Opportunities & Commission Oversight</h3>
-                    <div className="space-y-3">
-                      {distributions.map(dist => (
-                        <div key={dist.id} className="bg-slate-800/80 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-                          <div>
-                            <p className="font-bold text-white text-sm">{dist.title}</p>
-                            <p className="text-amber-400">Brand: {dist.brand} • Commission: {dist.commission}</p>
-                            <p className="text-slate-400">Location: {dist.location} • Applicants: {dist.applicantsCount || 0}</p>
+                    {distributions.length === 0 ? (
+                      <div className="p-6 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                        No distribution opportunities published yet.
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {distributions.map(dist => (
+                          <div key={dist.id} className="bg-slate-800/80 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                            <div>
+                              <p className="font-bold text-white text-sm">{dist.title}</p>
+                              <p className="text-amber-400">Brand: {dist.brand} • Commission: {dist.commission}</p>
+                              <p className="text-slate-400">Location: {dist.location} • Applicants: {dist.applicantsCount || 0}</p>
+                            </div>
+                            <button
+                              onClick={() => {
+                                updateDistributionApproval(dist.id, !dist.approved);
+                                showToast(dist.approved ? 'Opportunity unapproved' : 'Opportunity approved & published!', 'success');
+                              }}
+                              className={`px-4 py-2 font-bold rounded-xl transition-all ${dist.approved ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-950'}`}
+                            >
+                              {dist.approved ? 'Active & Approved' : 'Approve & Publish'}
+                            </button>
                           </div>
-                          <button
-                            onClick={() => {
-                              updateDistributionApproval(dist.id, !dist.approved);
-                              showToast(dist.approved ? 'Opportunity unapproved' : 'Opportunity approved & published!', 'success');
-                            }}
-                            className={`px-4 py-2 font-bold rounded-xl transition-all ${dist.approved ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-950'}`}
-                          >
-                            {dist.approved ? 'Active & Approved' : 'Approve & Publish'}
-                          </button>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -3673,41 +3648,15 @@ export default function App() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                       <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Premium Memberships & Subscriptions</h3>
-                      <div className="space-y-3 text-xs">
-                        <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between">
-                          <div>
-                            <p className="font-bold text-white">Entrepreneur Pro Tier (₦15,000 / yr)</p>
-                            <p className="text-slate-400">Active Subscribers: 24 Members</p>
-                          </div>
-                          <span className="text-emerald-400 font-bold">₦360,000 Collected</span>
-                        </div>
-                        <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between">
-                          <div>
-                            <p className="font-bold text-white">Supplier Verified Tier (₦30,000 / yr)</p>
-                            <p className="text-slate-400">Active Subscribers: 12 Suppliers</p>
-                          </div>
-                          <span className="text-emerald-400 font-bold">₦360,000 Collected</span>
-                        </div>
+                      <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                        No active paid subscriptions recorded yet.
                       </div>
                     </div>
 
                     <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                       <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Advertisements & Featured Listings</h3>
-                      <div className="space-y-3 text-xs">
-                        <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between">
-                          <div>
-                            <p className="font-bold text-white">Homepage Banner Spot #1</p>
-                            <p className="text-slate-400">Assigned to: Osun Global Tech & Solar</p>
-                          </div>
-                          <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 rounded-lg font-bold">Active</span>
-                        </div>
-                        <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between">
-                          <div>
-                            <p className="font-bold text-white">Featured Marketplace Top Listing</p>
-                            <p className="text-slate-400">Assigned to: Assist2sell Agro-Allied Hub</p>
-                          </div>
-                          <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 rounded-lg font-bold">Active</span>
-                        </div>
+                      <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                        No active advertisement banner assignments yet.
                       </div>
                     </div>
                   </div>
@@ -3721,8 +3670,9 @@ export default function App() {
                     <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                       <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">States, Towns & Categories Governance</h3>
                       <div className="space-y-2 text-xs">
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Osun State Towns</span><span className="text-amber-400 font-bold">Ilesa, Osogbo, Ile-Ife, Ede, Iwo</span></div>
-                        <div className="flex justify-between bg-slate-800/80 p-3 rounded-xl"><span className="text-slate-300">Business Categories</span><span className="text-cyan-400 font-bold">Agric, Fashion, Tech, Beauty, Education</span></div>
+                        <div className="p-3 bg-slate-800/80 rounded-xl text-slate-400 text-center">
+                          Configure state and category parameters.
+                        </div>
                         <button
                           onClick={() => showToast('Location and category parameters updated!', 'success')}
                           className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl mt-2"
@@ -3734,26 +3684,8 @@ export default function App() {
 
                     <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
                       <h3 className="text-base font-bold text-white pb-2 border-b border-slate-800">Customer Complaints & Dispute Resolution</h3>
-                      <div className="space-y-3 text-xs">
-                        <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between">
-                          <div>
-                            <p className="font-bold text-white">Delayed delivery enquiry regarding Palm Oil order</p>
-                            <p className="text-slate-400">Customer: Chidi Okafor • Status: Resolved</p>
-                          </div>
-                          <span className="text-emerald-400 font-bold">Resolved</span>
-                        </div>
-                        <div className="bg-slate-800/80 p-4 rounded-xl flex items-center justify-between">
-                          <div>
-                            <p className="font-bold text-white">Pricing verification request for Inverter spare parts</p>
-                            <p className="text-slate-400">Customer: Adebayo Funke • Status: Under Review</p>
-                          </div>
-                          <button
-                            onClick={() => showToast('Complaint marked as resolved', 'success')}
-                            className="px-3 py-1 bg-emerald-600 text-white rounded-lg font-bold"
-                          >
-                            Resolve
-                          </button>
-                        </div>
+                      <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+                        No customer complaints or disputes reported yet.
                       </div>
                     </div>
                   </div>
