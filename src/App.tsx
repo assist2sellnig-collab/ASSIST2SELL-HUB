@@ -1136,6 +1136,16 @@ export default function App() {
                 >
                   Sign In to Dashboard
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginEmail('abiodunodeyemi1984@gmail.com');
+                    setLoginPassword('password123');
+                  }}
+                  className="w-full py-2.5 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 font-bold rounded-xl text-xs transition-all border border-indigo-500/30 flex items-center justify-center gap-2"
+                >
+                  <ShieldCheck className="w-4 h-4 text-amber-400" /> Quick Fill Admin Login (abiodunodeyemi1984@gmail.com)
+                </button>
                 <div className="text-center pt-2">
                   <button
                     type="button"
